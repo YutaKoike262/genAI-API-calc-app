@@ -1,0 +1,4 @@
+Use the attached screenshot exactly as the screen content. Do not alter any UI text or numbers.
+Vertical 9:16 short video, about 8 seconds, for a developer-focused TikTok.
+The camera slowly pushes in on the result card, settling on the large price "$0.01" and the monthly estimate "$181".
+A thin blue highlight outline softly pulses around the monthly estimate. Subtle smooth motion only, clean dark UI, no people, no extra text overlays, no UI changes.

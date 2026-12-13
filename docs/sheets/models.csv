@@ -15,3 +15,4 @@
 "veo-3.1-fast-generate-preview","google","Veo 3.1 Fast","hidden","","","","14","https://ai.google.dev/gemini-api/docs/veo","video",""
 "gemini-3.8-flash-lite-tts","google","Gemini 3.8 Flash-Lite TTS","current","","","","15","https://ai.google.dev/gemini-api/docs/speech-generation","speech","25"
 "gemini-omni-1.1-flash","google","Gemini Omni Flash","current","1048576","","","16","https://ai.google.dev/gemini-api/docs/models/gemini-omni-flash","video",""
+"gemini-nano-banana-3","google","Nano Banana 3","current","131072","65536","","12","https://aistudio.google.com/docs/models/gemini-nano-banana-3","image",""

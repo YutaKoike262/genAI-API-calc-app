@@ -1,4 +1,4 @@
-import { loadData } from './data.js?v=20261028-omni';
+import { loadData } from './data.js?v=20261213-nanobanana3';
 import { createEngine } from './core.js?v=20261028-omni';
 import { initTelemetry, sendEvent } from './telemetry.js?v=20261028-omni';
 import { CONFIG } from '../config.js?v=20261028-omni';

@@ -5,3 +5,11 @@ gemini-nano-banana-2.1,4K,standard,per_image,0.113,,,2026-10-28,https://ai.googl
 gemini-nano-banana-2.1,1K,batch,per_image,0.0168,,,2026-10-28,https://ai.google.dev/gemini-api/docs/pricing
 gemini-nano-banana-2.1,2K,batch,per_image,0.0252,,,2026-10-28,https://ai.google.dev/gemini-api/docs/pricing
 gemini-nano-banana-2.1,4K,batch,per_image,0.0567,,,2026-10-28,https://ai.google.dev/gemini-api/docs/pricing
+gemini-nano-banana-3,1K,standard,per_image,0.0336,2026-12-08,,2026-12-13,https://aistudio.google.com/docs/pricing#gemini-nano-banana-3
+gemini-nano-banana-3,2K,standard,per_image,0.0504,2026-12-08,,2026-12-13,https://aistudio.google.com/docs/pricing#gemini-nano-banana-3
+gemini-nano-banana-3,4K,standard,per_image,0.113,2026-12-08,,2026-12-13,https://aistudio.google.com/docs/pricing#gemini-nano-banana-3
+gemini-nano-banana-3,8K,standard,per_image,0.3402,2026-12-08,,2026-12-13,https://aistudio.google.com/docs/pricing#gemini-nano-banana-3
+gemini-nano-banana-3,1K,batch,per_image,0.0168,2026-12-08,,2026-12-13,https://aistudio.google.com/docs/pricing#gemini-nano-banana-3
+gemini-nano-banana-3,2K,batch,per_image,0.0252,2026-12-08,,2026-12-13,https://aistudio.google.com/docs/pricing#gemini-nano-banana-3
+gemini-nano-banana-3,4K,batch,per_image,0.0567,2026-12-08,,2026-12-13,https://aistudio.google.com/docs/pricing#gemini-nano-banana-3
+gemini-nano-banana-3,8K,batch,per_image,0.1701,2026-12-08,,2026-12-13,https://aistudio.google.com/docs/pricing#gemini-nano-banana-3

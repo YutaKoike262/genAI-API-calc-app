@@ -39,6 +39,29 @@ test('Nano Banana image pricing uses per-image size and batch rates',()=>{
  approx(batch.perReq,.1134);approx(batch.monthly,34.02);
  assert.equal(standard.imageRate.image_size,'1K');assert.equal(batch.imageRate.image_size,'4K');
 });
+test('Nano Banana 3 8K prices and share URL work with CSV and fallback',()=>{
+ const deployed=Object.fromEntries(SHEETS.map(name=>[name,parseCSV(readFileSync(new URL('../public/api-cost/data/live/'+name+'.csv',import.meta.url),'utf8'))]));
+ for (const fixture of [raw,deployed]) {
+  const before=make(structuredClone(fixture),'2026-12-07');
+  assert.ok(!before.models.some(m=>m.id==='gemini-nano-banana-3'));
+  const after=make(structuredClone(fixture),'2026-12-13');
+  const model=after.models.find(m=>m.id==='gemini-nano-banana-3');
+  const legacy=after.models.find(m=>m.id==='gemini-nano-banana-2.1');
+  assert.equal(model.max_output,65536);assert.ok(legacy);
+  const eng=createEngine(after);
+  assert.equal(eng.rowsFor(legacy).find(r=>r.param==='image_size').values,'1K|2K|4K');
+  assert.equal(eng.rowsFor(model).find(r=>r.param==='image_size').values,'1K|2K|4K|8K');
+  const values={...eng.defaults(model),prompt:'',image_size:'8K',image_count:1,requests_per_day:10};
+  const standard=eng.calc(model,values), batch=eng.calc(model,{...values,batch:true});
+  approx(standard.perReq,.3402);approx(batch.perReq,.1701);
+  approx(standard.monthly,102.06);approx(batch.monthly,51.03);
+  const restored=eng.parseShare(eng.shareUrl(model,{...values,batch:true},false));
+  assert.equal(restored.m.id,model.id);assert.equal(restored.vals.image_size,'8K');assert.equal(restored.vals.batch,true);
+  const invalid=structuredClone(fixture);
+  invalid.image_prices=invalid.image_prices.filter(r=>!(r.model_id===model.id&&r.image_size==='8K'&&r.mode==='batch'));
+  assert.throws(()=>make(invalid,'2026-12-13'),/画像サイズに対応する料金/);
+ }
+});
 test('Gemini Omni video cost follows generated seconds and text input',()=>{
  const m=data.models.find(m=>m.id==='gemini-omni-1.1-flash');
  const v={...engine.defaults(m),requests_per_day:2,video_duration:'8',prompt:''};

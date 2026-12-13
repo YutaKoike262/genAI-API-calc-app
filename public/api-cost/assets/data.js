@@ -90,7 +90,7 @@ export function normalizeTables(tables, { day = todayJST(), siteUrl = 'http://lo
     return { ...r, input: number(r.input, 'input'), output: number(r.output, 'output'), cache: number(r.cache_read, 'cache_read'), source_url: validUrl(r.source_url) };
   });
   const image_prices = scheduled(tables.image_prices).map(r => {
-    if (!tables.models.some(m => m.model_id === r.model_id) || !['1K','2K','4K'].includes(r.image_size) || !['standard','batch'].includes(r.mode) || r.unit !== 'per_image') throw Error('image_prices の参照または区分が不正です');
+    if (!tables.models.some(m => m.model_id === r.model_id) || !['1K','2K','4K','8K'].includes(r.image_size) || !['standard','batch'].includes(r.mode) || r.unit !== 'per_image') throw Error('image_prices の参照または区分が不正です');
     return { ...r, price:number(r.price, 'image.price'), source_url:validUrl(r.source_url) };
   });
   const imagePriceKey = r => [r.model_id,r.image_size,r.mode].join(':');
@@ -177,6 +177,13 @@ export function normalizeTables(tables, { day = todayJST(), siteUrl = 'http://lo
       const r = relevant.findLast(r => r.param === p.id && r.scope.startsWith('model:')) || relevant.find(r => r.param === p.id);
       if (!r && ['image_size','video_resolution','video_duration'].includes(p.id)) continue;
       if (!r?.values || (r.def !== undefined && !r.values.split('|').includes(r.def))) throw Error('選択肢の初期値が不正です');
+    }
+    if (m.kind === 'image') {
+      const mapping = relevant.findLast(r => r.param === 'image_size' && r.scope.startsWith('model:')) || relevant.find(r => r.param === 'image_size');
+      const sizes = mapping?.values?.split('|') || [];
+      const modes = m.batch_tiers.length ? ['standard', 'batch'] : ['standard'];
+      if (!sizes.length || !modes.every(mode => sizes.every(size => m.image_prices.some(r => r.mode === mode && r.image_size === size))))
+        throw Error('画像サイズに対応する料金がありません');
     }
     if (m.kind === 'text') for (const id of ['prompt', 'max_output']) if (!relevant.some(r => r.param === id && r.path && r.emit !== 'never')) throw Error('コード生成に必要なマッピングがありません');
   }

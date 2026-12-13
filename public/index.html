@@ -7,10 +7,23 @@
 <link rel="icon" href="assets/tools.svg"><link rel="stylesheet" href="assets/home.css"><link rel="canonical" href="https://zinsei-lab.com/"><meta property="og:url" content="https://zinsei-lab.com/"></head><body>
 <header><a class="brand" href="./">zinsei-lab</a><nav><a href="./#tools">ツール一覧</a><a href="articles/">解説記事</a></nav></header>
 <main><h1>ちょっと便利なWebツール集</h1>
-<p class="lead">身近な選択やAI開発の仕組みを、遊びながら試せる実験と便利な道具を集めています。</p>
+<p class="lead">AIの利用料を見積もる、プロンプトの長さを比べる、同じ相手と何度も対戦するときの選択を考える。zinsei-labでは、気になる条件を一つずつ変えて、結果の違いを自分で確かめられます。</p>
 <section id="tools"><h2>選択とゲーム理論</h2><div class="cards"><a class="card" href="prisoners-dilemma/"><strong>囚人のジレンマ実験</strong><p>協力と裏切りを選び、相手の戦略や伝達ミスで結果がどう変わるか試します。</p></a></div></section><section><h2>開発・AIのツール</h2><div class="cards">
 <a class="card" href="api-cost/"><strong>API料金メーター</strong><p>Claude・OpenAI・Geminiの単価で、1回の生成費と30日分の予算を試算。テキスト・画像・動画・音声に対応しています。</p></a>
 <a class="card" href="token-counter/"><strong>トークン数カウンター</strong><p>下書きを貼り付けて文字数と概算トークン数を確認。日本語と英数字が混じったプロンプトもブラウザ内で計算します。</p></a>
-</div></section><section><h2>新着の解説記事</h2><ul class="reading"><li><a href="articles/prisoners-dilemma/">囚人のジレンマから繰り返し・進化ゲームへ</a></li><li><a href="articles/monthly-chat/">月1万回のチャットにいくらかかる？</a></li><li><a href="articles/token-count/">日本語と英語が混じる文章のトークンを見積もる</a></li><li><a href="articles/cache/">同じ指示を繰り返すときのキャッシュ試算</a></li></ul><a href="articles/">解説記事をすべて見る →</a></section>
+</div></section>
+<section class="article-body" aria-labelledby="examples">
+<h2 id="examples">目的別：試して、結果を読み取る</h2>
+<h3>予算を立てる：1日100回の社内チャット</h3>
+<p>同じモデルで、1日のリクエスト数を100回、出力を1回300トークンに設定します。「その他の入力」を含む入力合計を1,000から5,000トークンに変えると、会話履歴を毎回送る場合の費用差を見られます。30日なら3,000リクエストなので、差は入力1,200万トークン分です。通常処理でキャッシュを使わず、入力単価の区分が変わらない条件なら、月額差は100万トークンあたりの入力単価の12倍です。1回の会話でAPIを複数回呼ぶ場合は、会話数ではなく呼び出し回数を入力してください。</p>
+<p><a href="api-cost/">API料金メーターで試す</a> ／ <a href="articles/history/">会話履歴で料金がどう変わるか読む</a></p>
+<h3>プロンプトを短くする：同じ指示を2通りで比較</h3>
+<p>長い下書きと、同じ条件を残して箇条書きにした版を順に貼り付け、概算トークン数の差を見ます。数値は文章量を見直す目安です。実際にどれだけ節約できたかは、同じモデル・同じ設定でAPIの使用量を比較してください。会話履歴やツール定義を一緒に送る場合は、その分も計算に入ります。</p>
+<p><a href="token-counter/">トークン数カウンターを開く</a> ／ <a href="articles/token-count/">日本語と英数字の概算方法を読む</a></p>
+<h3>協力が続く条件を調べる：相手の戦略だけを変える</h3>
+<p>伝達ミスを0にし、10回とも協力を選んで、相手の「いつも協力」と「いつも裏切り」で得点を比べます。次に相手を「しっぺ返し」に変え、途中で一度だけ裏切って、その後の協力で何が変わるか履歴を追います。一度に変える条件を一つに絞ると、何が得点差を生んだか分かりやすくなります。</p>
+<p><a href="prisoners-dilemma/">囚人のジレンマ実験を開く</a> ／ <a href="articles/prisoners-dilemma/">繰り返しゲームの解説を読む</a></p>
+</section>
+<section><h2>新着の解説記事</h2><ul class="reading"><li><a href="articles/prisoners-dilemma/">囚人のジレンマから繰り返し・進化ゲームへ</a></li><li><a href="articles/monthly-chat/">月1万回のチャットにいくらかかる？</a></li><li><a href="articles/token-count/">日本語と英語が混じる文章のトークンを見積もる</a></li><li><a href="articles/cache/">同じ指示を繰り返すときのキャッシュ試算</a></li></ul><a href="articles/">解説記事をすべて見る →</a></section>
 </main><footer><a class="brand" href="./">zinsei-lab</a><nav><a href="about/">運営者情報</a><a href="privacy/">プライバシー</a><a href="contact/">お問い合わせ</a></nav></footer>
 </body></html>
